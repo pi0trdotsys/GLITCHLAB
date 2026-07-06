@@ -1,0 +1,139 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useCallback, useEffect, useRef } from "react";
+import { toast, Toaster } from "sonner";
+import { ArrowLeft, Dice5, Download, RotateCcw } from "lucide-react";
+
+import { FilterCarousel } from "@/components/FilterCarousel";
+import { HudFrame } from "@/components/HudFrame";
+import { LayerMixer } from "@/components/LayerMixer";
+import { Viewfinder, type ViewfinderHandle } from "@/components/Viewfinder";
+import { downloadCanvas, timestamp } from "@/lib/download";
+import { getFilter } from "@/lib/filters";
+import { useSession } from "@/store/session";
+
+export const Route = createFileRoute("/edit")({
+  head: () => ({
+    meta: [
+      { title: "EDIT · GLITCHLAB" },
+      { name: "description", content: "Stack VHS, glitch, neon, and 8-bit layers on your capture and export a PNG." },
+    ],
+  }),
+  component: EditScreen,
+});
+
+function EditScreen() {
+  const navigate = useNavigate();
+  const captured = useSession((s) => s.captured);
+  const params = useSession((s) => s.params);
+  const filterId = useSession((s) => s.filterId);
+  const setFilterId = useSession((s) => s.setFilterId);
+  const setParam = useSession((s) => s.setParam);
+  const resetParams = useSession((s) => s.resetParams);
+  const randomize = useSession((s) => s.randomize);
+
+  const preset = getFilter(filterId);
+  const handleRef = useRef<ViewfinderHandle | null>(null);
+  const canvasWrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!captured) {
+      navigate({ to: "/", replace: true });
+    }
+  }, [captured, navigate]);
+
+  const onDownload = useCallback(() => {
+    const canvas = canvasWrapRef.current?.querySelector("canvas") as HTMLCanvasElement | null;
+    if (!canvas) return;
+    downloadCanvas(canvas, `glitchlab-${preset.id}-${timestamp()}.png`);
+    toast.success("PNG exported.");
+  }, [preset.id]);
+
+  if (!captured) return null;
+
+  return (
+    <div className="grain-bg scanline-overlay relative min-h-dvh">
+      <Toaster theme="dark" position="top-center" />
+
+      <header className="relative z-10 flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 border border-border/70 bg-card/60 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.25em] hover:border-primary hover:text-glow-magenta"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          NEW SHOT
+        </Link>
+        <div className="hidden sm:block">
+          <span className="font-display text-xl font-extrabold uppercase tracking-tight text-glow-magenta">
+            GLITCHLAB
+          </span>
+          <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+            /edit
+          </span>
+        </div>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={resetParams}
+            className="inline-flex items-center gap-2 border border-border/70 bg-card/60 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.25em] hover:border-primary hover:text-glow-magenta"
+          >
+            <RotateCcw className="h-4 w-4" />
+            RESET
+          </button>
+          <button
+            type="button"
+            onClick={randomize}
+            className="inline-flex items-center gap-2 border border-border/70 bg-card/60 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.25em] hover:border-primary hover:text-glow-magenta"
+          >
+            <Dice5 className="h-4 w-4" />
+            CHAOS
+          </button>
+          <button
+            type="button"
+            onClick={onDownload}
+            className="inline-flex items-center gap-2 border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.3em]"
+            style={{
+              borderColor: "var(--neon-magenta)",
+              color: "var(--background)",
+              background: "var(--neon-magenta)",
+              boxShadow: "0 0 20px -4px var(--neon-magenta)",
+            }}
+          >
+            <Download className="h-4 w-4" />
+            EXPORT PNG
+          </button>
+        </div>
+      </header>
+
+      <main className="mx-auto grid max-w-7xl gap-4 px-3 pb-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <section
+          ref={canvasWrapRef}
+          className="crt-glow relative aspect-[4/3] w-full overflow-hidden border-2 border-border/60 bg-black sm:aspect-video"
+        >
+          <Viewfinder
+            source={captured}
+            params={params}
+            onReady={(h) => (handleRef.current = h)}
+          />
+          <HudFrame channel={preset.channel} filterName={preset.name} status="EDIT" />
+        </section>
+
+        <aside className="flex flex-col gap-3">
+          <div>
+            <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+              <span>▸ CHANNEL</span>
+              <span className="text-glow-cyan">{preset.channel}</span>
+            </div>
+            <FilterCarousel activeId={filterId} onSelect={setFilterId} />
+          </div>
+          <div>
+            <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+              <span>▸ MIXER</span>
+              <span>13 LAYERS</span>
+            </div>
+            <LayerMixer params={params} onChange={setParam} />
+          </div>
+        </aside>
+      </main>
+    </div>
+  );
+}
