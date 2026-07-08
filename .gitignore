@@ -16,6 +16,9 @@ dist-ssr
 .nitro
 *.local
 
+# Built APKs / mobile artifacts
+artifacts/
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
