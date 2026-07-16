@@ -264,7 +264,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
 
   function uploadTexture() {
     if (!source) return;
-    // Detect readiness — video with no data would upload a black frame.
+    // Detect readiness - video with no data would upload a black frame.
     if (source instanceof HTMLVideoElement && source.readyState < 2) return;
     gl!.bindTexture(gl!.TEXTURE_2D, tex);
     gl!.pixelStorei(gl!.UNPACK_FLIP_Y_WEBGL, false);
