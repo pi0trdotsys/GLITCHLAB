@@ -20,7 +20,7 @@ varying vec2 v_uv;
 uniform sampler2D u_tex;
 uniform vec2 u_res;
 uniform float u_time;
-uniform float u_flipY;
+uniform float u_flipX;
 
 uniform float u_intensity;
 uniform float u_rgbSplit;
@@ -78,7 +78,8 @@ float bayer4(vec2 p) {
 
 void main() {
   vec2 uv = v_uv;
-  uv.y = mix(uv.y, 1.0 - uv.y, u_flipY);
+  uv.y = 1.0 - uv.y;                        // WebGL texture Y is bottom-up: flip to show upright
+  uv.x = mix(uv.x, 1.0 - uv.x, u_flipX);    // mirror horizontally for the front (selfie) camera
 
   // Barrel distortion
   if (u_barrel > 0.001) {
@@ -192,7 +193,7 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
 
 export type Renderer = {
   canvas: HTMLCanvasElement;
-  setSource: (src: HTMLVideoElement | HTMLImageElement | ImageBitmap, flipY?: boolean) => void;
+  setSource: (src: HTMLVideoElement | HTMLImageElement | ImageBitmap, mirror?: boolean) => void;
   setParams: (p: FilterParams) => void;
   resize: (w: number, h: number) => void;
   render: () => void;
@@ -236,7 +237,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
     tex: gl.getUniformLocation(prog, "u_tex"),
     res: gl.getUniformLocation(prog, "u_res"),
     time: gl.getUniformLocation(prog, "u_time"),
-    flipY: gl.getUniformLocation(prog, "u_flipY"),
+    flipX: gl.getUniformLocation(prog, "u_flipX"),
     intensity: gl.getUniformLocation(prog, "u_intensity"),
     rgbSplit: gl.getUniformLocation(prog, "u_rgbSplit"),
     scanlines: gl.getUniformLocation(prog, "u_scanlines"),
@@ -253,7 +254,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
   };
 
   let source: HTMLVideoElement | HTMLImageElement | ImageBitmap | null = null;
-  let flipY = 0;
+  let flipX = 0;
   let params: FilterParams = {
     intensity: 1, rgbSplit: 0, scanlines: 0, noise: 0, pixelate: 0,
     posterize: 0, bloom: 0, vignette: 0, barrel: 0, glitch: 0,
@@ -274,7 +275,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
     canvas,
     setSource(src, flip = false) {
       source = src;
-      flipY = flip ? 1 : 0;
+      flipX = flip ? 1 : 0;
     },
     setParams(p) {
       params = p;
@@ -291,7 +292,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
       gl!.uniform1i(uniforms.tex, 0);
       gl!.uniform2f(uniforms.res, canvas.width, canvas.height);
       gl!.uniform1f(uniforms.time, (performance.now() - start) / 1000);
-      gl!.uniform1f(uniforms.flipY, flipY);
+      gl!.uniform1f(uniforms.flipX, flipX);
       gl!.uniform1f(uniforms.intensity, params.intensity);
       gl!.uniform1f(uniforms.rgbSplit, params.rgbSplit);
       gl!.uniform1f(uniforms.scanlines, params.scanlines);

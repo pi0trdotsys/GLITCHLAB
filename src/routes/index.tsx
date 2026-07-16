@@ -94,7 +94,8 @@ function CaptureScreen() {
   const source: HTMLVideoElement | HTMLImageElement | null =
     mode === "camera" ? cam?.video ?? null : mode === "upload" ? uploaded : null;
 
-  const flipY = mode === "camera" && facing === "user";
+  // Front (selfie) camera should read as a mirror; rear camera and uploads stay as-is.
+  const mirror = mode === "camera" && facing === "user";
 
   return (
     <div className="grain-bg scanline-overlay relative min-h-dvh">
@@ -125,7 +126,7 @@ function CaptureScreen() {
               <Viewfinder
                 source={source}
                 params={params}
-                flipY={flipY}
+                mirror={mirror}
                 onReady={(h) => (handleRef.current = h)}
               />
               <HudFrame channel={preset.channel} filterName={preset.name} />

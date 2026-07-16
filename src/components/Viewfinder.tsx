@@ -9,13 +9,13 @@ export type ViewfinderHandle = {
 export function Viewfinder({
   source,
   params,
-  flipY,
+  mirror,
   onReady,
   className,
 }: {
   source: HTMLVideoElement | HTMLImageElement | null;
   params: FilterParams;
-  flipY?: boolean;
+  mirror?: boolean;
   onReady?: (handle: ViewfinderHandle) => void;
   className?: string;
 }) {
@@ -71,8 +71,8 @@ export function Viewfinder({
         ? source.videoHeight || 720
         : source.naturalHeight || source.height || 720;
     r.resize(w, h);
-    r.setSource(source, !!flipY);
-  }, [source, flipY]);
+    r.setSource(source, !!mirror);
+  }, [source, mirror]);
 
   useEffect(() => {
     rendererRef.current?.setParams(params);
