@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast, Toaster } from "sonner";
 import { ArrowLeft, Dice5, Download, RotateCcw } from "lucide-react";
 
@@ -34,19 +34,32 @@ function EditScreen() {
   const preset = getFilter(filterId);
   const handleRef = useRef<ViewfinderHandle | null>(null);
   const canvasWrapRef = useRef<HTMLDivElement>(null);
+  const [exporting, setExporting] = useState(false);
+  // Match the preview box to the captured photo so it fits the screen without
+  // letterboxing (portrait phone shots no longer sit in a tiny landscape strip).
+  const [dims, setDims] = useState({ w: 4, h: 3 });
 
   useEffect(() => {
     if (!captured) {
       navigate({ to: "/", replace: true });
+      return;
     }
+    setDims({ w: captured.naturalWidth || 4, h: captured.naturalHeight || 3 });
   }, [captured, navigate]);
 
-  const onDownload = useCallback(() => {
+  const onDownload = useCallback(async () => {
     const canvas = canvasWrapRef.current?.querySelector("canvas") as HTMLCanvasElement | null;
-    if (!canvas) return;
-    downloadCanvas(canvas, `glitchlab-${preset.id}-${timestamp()}.png`);
-    toast.success("PNG exported.");
-  }, [preset.id]);
+    if (!canvas || exporting) return;
+    setExporting(true);
+    try {
+      await downloadCanvas(canvas, `glitchlab-${preset.id}-${timestamp()}.png`);
+      toast.success("PNG saved.");
+    } catch {
+      toast.error("Export failed.");
+    } finally {
+      setExporting(false);
+    }
+  }, [preset.id, exporting]);
 
   if (!captured) return null;
 
@@ -90,7 +103,8 @@ function EditScreen() {
           <button
             type="button"
             onClick={onDownload}
-            className="inline-flex items-center gap-2 border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.3em]"
+            disabled={exporting}
+            className="inline-flex items-center gap-2 border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.3em] disabled:opacity-60"
             style={{
               borderColor: "var(--neon-magenta)",
               color: "var(--background)",
@@ -99,7 +113,7 @@ function EditScreen() {
             }}
           >
             <Download className="h-4 w-4" />
-            EXPORT PNG
+            {exporting ? "SAVING…" : "EXPORT PNG"}
           </button>
         </div>
       </header>
@@ -107,7 +121,11 @@ function EditScreen() {
       <main className="mx-auto grid max-w-7xl gap-4 px-3 pb-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <section
           ref={canvasWrapRef}
-          className="crt-glow relative aspect-[4/3] w-full overflow-hidden border-2 border-border/60 bg-black sm:aspect-video"
+          className="crt-glow relative mx-auto w-full max-w-full self-start overflow-hidden border-2 border-border/60 bg-black"
+          style={{
+            aspectRatio: `${dims.w} / ${dims.h}`,
+            maxWidth: `calc((100dvh - 9rem) * ${dims.w} / ${dims.h})`,
+          }}
         >
           <Viewfinder
             source={captured}
