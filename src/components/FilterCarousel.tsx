@@ -29,22 +29,35 @@ export function FilterCarousel({
               onClick={() => onSelect(f.id)}
               className="group relative flex min-w-[112px] shrink-0 flex-col items-start gap-1 border px-3 py-2 text-left transition sm:min-w-[132px]"
               style={{
-                background: active ? `color-mix(in oklab, ${accent} 12%, var(--card))` : "var(--card)",
-                borderColor: active ? accent : "color-mix(in oklab, var(--border) 100%, transparent)",
+                background: active
+                  ? `color-mix(in oklab, ${accent} 12%, var(--card))`
+                  : "var(--card)",
+                borderColor: active
+                  ? accent
+                  : "color-mix(in oklab, var(--border) 100%, transparent)",
                 boxShadow: active ? `0 0 18px -6px ${accent}` : "none",
               }}
             >
-              <span className="font-mono text-[10px] tracking-[0.2em]" style={{ color: active ? accent : "var(--muted-foreground)" }}>
+              <span
+                className="font-mono text-[10px] tracking-[0.2em]"
+                style={{ color: active ? accent : "var(--muted-foreground)" }}
+              >
                 {f.channel}
               </span>
-              <span className="font-display text-lg font-extrabold uppercase leading-none tracking-wide" style={{ color: active ? accent : "var(--foreground)" }}>
+              <span
+                className="font-display text-lg font-extrabold uppercase leading-none tracking-wide"
+                style={{ color: active ? accent : "var(--foreground)" }}
+              >
                 {f.name}
               </span>
               <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
                 {f.tag}
               </span>
               {active && (
-                <span className="absolute -right-[1px] -top-[1px] h-2 w-2" style={{ background: accent, boxShadow: `0 0 8px ${accent}` }} />
+                <span
+                  className="absolute -right-[1px] -top-[1px] h-2 w-2"
+                  style={{ background: accent, boxShadow: `0 0 8px ${accent}` }}
+                />
               )}
             </button>
           );

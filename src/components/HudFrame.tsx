@@ -24,10 +24,22 @@ export function HudFrame({
   return (
     <>
       <div className="pointer-events-none absolute inset-2 z-20">
-        <div className="absolute left-0 top-0 h-4 w-4 border-l-2 border-t-2" style={{ borderColor: "var(--neon-cyan)" }} />
-        <div className="absolute right-0 top-0 h-4 w-4 border-r-2 border-t-2" style={{ borderColor: "var(--neon-cyan)" }} />
-        <div className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2" style={{ borderColor: "var(--neon-cyan)" }} />
-        <div className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2" style={{ borderColor: "var(--neon-cyan)" }} />
+        <div
+          className="absolute left-0 top-0 h-4 w-4 border-l-2 border-t-2"
+          style={{ borderColor: "var(--neon-cyan)" }}
+        />
+        <div
+          className="absolute right-0 top-0 h-4 w-4 border-r-2 border-t-2"
+          style={{ borderColor: "var(--neon-cyan)" }}
+        />
+        <div
+          className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2"
+          style={{ borderColor: "var(--neon-cyan)" }}
+        />
+        <div
+          className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2"
+          style={{ borderColor: "var(--neon-cyan)" }}
+        />
       </div>
       <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] sm:text-xs">
         <div className="flex items-center gap-2">

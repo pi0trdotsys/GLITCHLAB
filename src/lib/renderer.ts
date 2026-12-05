@@ -256,9 +256,19 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
   let source: HTMLVideoElement | HTMLImageElement | ImageBitmap | null = null;
   let flipX = 0;
   let params: FilterParams = {
-    intensity: 1, rgbSplit: 0, scanlines: 0, noise: 0, pixelate: 0,
-    posterize: 0, bloom: 0, vignette: 0, barrel: 0, glitch: 0,
-    dither: 0, duotone: 0, hueShift: 0,
+    intensity: 1,
+    rgbSplit: 0,
+    scanlines: 0,
+    noise: 0,
+    pixelate: 0,
+    posterize: 0,
+    bloom: 0,
+    vignette: 0,
+    barrel: 0,
+    glitch: 0,
+    dither: 0,
+    duotone: 0,
+    hueShift: 0,
   };
   const start = performance.now();
 
@@ -268,7 +278,14 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
     if (source instanceof HTMLVideoElement && source.readyState < 2) return;
     gl!.bindTexture(gl!.TEXTURE_2D, tex);
     gl!.pixelStorei(gl!.UNPACK_FLIP_Y_WEBGL, false);
-    gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGBA, gl!.RGBA, gl!.UNSIGNED_BYTE, source as TexImageSource);
+    gl!.texImage2D(
+      gl!.TEXTURE_2D,
+      0,
+      gl!.RGBA,
+      gl!.RGBA,
+      gl!.UNSIGNED_BYTE,
+      source as TexImageSource,
+    );
   }
 
   return {

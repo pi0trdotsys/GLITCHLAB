@@ -3,19 +3,19 @@
 // just starting points that the user can then tweak in the edit view.
 
 export type FilterParams = {
-  intensity: number;    // 0..1 global effect multiplier
-  rgbSplit: number;     // 0..1 chromatic aberration
-  scanlines: number;    // 0..1 scanline strength
-  noise: number;        // 0..1 tape/grain noise
-  pixelate: number;     // 0..1 => 1..64px pixel size
-  posterize: number;    // 0..1 => 2..16 color steps (0 disables)
-  bloom: number;        // 0..1
-  vignette: number;     // 0..1
-  barrel: number;       // 0..1 CRT distortion
-  glitch: number;       // 0..1 block displacement
-  dither: number;       // 0..1 bayer dither strength
-  duotone: number;      // 0/1-ish, blended
-  hueShift: number;     // 0..1 => 0..360deg
+  intensity: number; // 0..1 global effect multiplier
+  rgbSplit: number; // 0..1 chromatic aberration
+  scanlines: number; // 0..1 scanline strength
+  noise: number; // 0..1 tape/grain noise
+  pixelate: number; // 0..1 => 1..64px pixel size
+  posterize: number; // 0..1 => 2..16 color steps (0 disables)
+  bloom: number; // 0..1
+  vignette: number; // 0..1
+  barrel: number; // 0..1 CRT distortion
+  glitch: number; // 0..1 block displacement
+  dither: number; // 0..1 bayer dither strength
+  duotone: number; // 0/1-ish, blended
+  hueShift: number; // 0..1 => 0..360deg
 };
 
 export const DEFAULT_PARAMS: FilterParams = {
