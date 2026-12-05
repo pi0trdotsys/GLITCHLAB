@@ -2,10 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/$")({
   head: () => ({
-    meta: [
-      { title: "NO SIGNAL — GLITCHLAB" },
-      { name: "robots", content: "noindex" },
-    ],
+    meta: [{ title: "NO SIGNAL — GLITCHLAB" }, { name: "robots", content: "noindex" }],
   }),
   component: NoSignal,
 });
@@ -20,8 +17,7 @@ function NoSignal() {
         NO SIGNAL · CH-404 · SIGNAL LOST
       </div>
       <p className="mt-3 max-w-md font-mono text-xs uppercase tracking-widest text-muted-foreground">
-        The channel you tuned to isn't broadcasting. Return to the deck to
-        pick up a live feed.
+        The channel you tuned to isn't broadcasting. Return to the deck to pick up a live feed.
       </p>
       <Link
         to="/"

@@ -15,7 +15,10 @@ export const Route = createFileRoute("/edit")({
   head: () => ({
     meta: [
       { title: "EDIT · GLITCHLAB" },
-      { name: "description", content: "Stack VHS, glitch, neon, and 8-bit layers on your capture and export a PNG." },
+      {
+        name: "description",
+        content: "Stack VHS, glitch, neon, and 8-bit layers on your capture and export a PNG.",
+      },
     ],
   }),
   component: EditScreen,
@@ -127,11 +130,7 @@ function EditScreen() {
             maxWidth: `calc((100dvh - 9rem) * ${dims.w} / ${dims.h})`,
           }}
         >
-          <Viewfinder
-            source={captured}
-            params={params}
-            onReady={(h) => (handleRef.current = h)}
-          />
+          <Viewfinder source={captured} params={params} onReady={(h) => (handleRef.current = h)} />
           <HudFrame channel={preset.channel} filterName={preset.name} status="EDIT" />
         </section>
 

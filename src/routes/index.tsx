@@ -92,7 +92,7 @@ function CaptureScreen() {
   }, [navigate, setCaptured]);
 
   const source: HTMLVideoElement | HTMLImageElement | null =
-    mode === "camera" ? cam?.video ?? null : mode === "upload" ? uploaded : null;
+    mode === "camera" ? (cam?.video ?? null) : mode === "upload" ? uploaded : null;
 
   // Front (selfie) camera should read as a mirror; rear camera and uploads stay as-is.
   const mirror = mode === "camera" && facing === "user";
@@ -118,9 +118,7 @@ function CaptureScreen() {
 
       <main className="mx-auto flex max-w-6xl flex-col gap-4 px-3 pb-32 sm:px-6">
         {/* Viewfinder */}
-        <section
-          className="crt-glow relative aspect-[4/3] w-full overflow-hidden border-2 border-border/60 bg-black sm:aspect-video"
-        >
+        <section className="crt-glow relative aspect-[4/3] w-full overflow-hidden border-2 border-border/60 bg-black sm:aspect-video">
           {source ? (
             <>
               <Viewfinder
@@ -170,9 +168,7 @@ function CaptureScreen() {
             )}
             {mode === "camera" && (
               <IconButton
-                onClick={() =>
-                  requestCamera(facing === "user" ? "environment" : "user")
-                }
+                onClick={() => requestCamera(facing === "user" ? "environment" : "user")}
                 label={facing === "user" ? "REAR" : "FRONT"}
                 icon={<SwitchCamera className="h-4 w-4" />}
               />
@@ -254,8 +250,7 @@ function NoSignalPanel({
         NO SIGNAL
       </div>
       <p className="max-w-sm font-mono text-[10px] uppercase leading-relaxed tracking-[0.25em] text-muted-foreground">
-        Grant camera access to feed the deck, or drop in an existing image to
-        start mutating.
+        Grant camera access to feed the deck, or drop in an existing image to start mutating.
       </p>
       {error && (
         <p className="max-w-sm font-mono text-[10px] uppercase tracking-widest text-destructive">
