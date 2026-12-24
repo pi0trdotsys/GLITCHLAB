@@ -2,6 +2,11 @@
 
 Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 
+## 1.2.0
+
+- Nowy ekran startowy: przysłona się zamyka, a obraz z zakłóceniami wskakuje na miejsce. Na dole jest logo NullPointer Studio (Android 12 i nowsze).
+- Znak studia na dole ekranu głównego.
+
 ## 1.1.0 (2026-12-24)
 
 - Aktualizacje z wnętrza aplikacji: GLITCHLAB znajduje nową wersję, wypisuje wszystkie zmiany i instaluje ją po Twoim potwierdzeniu.

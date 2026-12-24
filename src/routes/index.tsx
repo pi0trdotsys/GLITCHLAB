@@ -4,6 +4,7 @@ import { toast, Toaster } from "sonner";
 import { Camera, Upload, RefreshCw, SwitchCamera, Zap } from "lucide-react";
 
 import { AppUpdateCard, AppUpdateDialog } from "@/components/app-update";
+import { StudioBadge } from "@/components/StudioBadge";
 import { FilterCarousel } from "@/components/FilterCarousel";
 import { HudFrame } from "@/components/HudFrame";
 import { ShutterButton } from "@/components/ShutterButton";
@@ -206,6 +207,7 @@ function CaptureScreen() {
         {/* Only on this screen: on /edit the photo lives in memory and an update would lose it. */}
         <AppUpdateCard />
         <AppUpdateDialog />
+        <StudioBadge className="font-mono tracking-widest text-muted-foreground" />
       </main>
 
       {/* Footer note */}
