@@ -11,7 +11,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 
 Zamień każde zdjęcie w rozstrojony, neonowy artefakt. Filtry VHS, glitch, neon i 8-bit
-na żywo z kamery. Bez konta, bez internetu - wszystko liczy się lokalnie na telefonie.
+na żywo z kamery. Bez konta i bez wysyłania - każde zdjęcie jest przetwarzane na telefonie.
 
 ![GLITCHLAB](docs/screenshots/app-mobile.png)
 
@@ -22,7 +22,9 @@ na żywo z kamery. Bez konta, bez internetu - wszystko liczy się lokalnie na te
 - Podgląd na żywo z kamery albo wgranie zdjęcia z galerii
 - 9 kanałów filtrów: VHS-84, GLITCH.CORE, NEON.CITY, 8BIT.DREAM, DITHER.MONO, HOLO.SHIFT, CRT.DECAY, RGB.SHIFT - plus mikser 13 warstw, które nakładają się na siebie
 - Dostrajanie suwakami miksera (albo `CHAOS`) i zapis przez `EXPORT PNG`
-- Prywatność: zdjęcia nigdy nie opuszczają telefonu. Cała obróbka odbywa się lokalnie na WebGL - brak serwera, konta i wysyłki
+- Prywatność: zdjęcia są przetwarzane na telefonie przez WebGL i opuszczają go tylko wtedy, gdy udostępnisz eksport - brak serwera, konta i wysyłki
+- Aktualizacje z wnętrza aplikacji: aplikacja znajduje nową wersję, wypisuje wszystkie zmiany i instaluje ją po Twoim potwierdzeniu
+- Łączy się z internetem tylko w dwóch celach: po czcionki z Google Fonts i po nowe wersje aplikacji z wydań tego repozytorium na GitHubie. Filtry i eksport działają bez połączenia
 
 <table>
   <tr>
@@ -43,7 +45,7 @@ na żywo z kamery. Bez konta, bez internetu - wszystko liczy się lokalnie na te
 
 ### Instalacja (Android)
 
-1. Pobierz `app-debug.apk` z [najnowszego wydania](https://github.com/pi0trdotsys/GLITCHLAB/releases/latest).
+1. Pobierz plik APK z [najnowszego wydania](https://github.com/pi0trdotsys/GLITCHLAB/releases/latest). Robisz to raz: od wersji 1.1.0 nowe wersje instalujesz z wnętrza aplikacji.
 2. Otwórz plik na telefonie i zezwól na instalację z nieznanego źródła.
 3. Uruchom GLITCHLAB i zezwól na dostęp do kamery (lub od razu wgraj zdjęcie z galerii).
 

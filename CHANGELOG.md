@@ -1,0 +1,27 @@
+# Zmiany
+
+Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
+
+## 1.1.0 (2026-12-24)
+
+- Aktualizacje z wnętrza aplikacji: GLITCHLAB znajduje nową wersję, wypisuje wszystkie zmiany i instaluje ją po Twoim potwierdzeniu.
+- Sekcja „Aktualizacje” na dole ekranu głównego: zainstalowana wersja, sprawdzanie na żądanie i historia zmian.
+- Numer wersji zgadza się z wydaniem. Wcześniej aplikacja zawsze podawała 1.0, więc Android nie odróżniał kolejnych wydań.
+- Zaktualizowane biblioteki, w tym poprawka bezpieczeństwa.
+
+## 0.1.2 (2026-07-21)
+
+- Eksport PNG faktycznie zapisuje zdjęcie: otwiera się natywny arkusz udostępniania, z którego zapiszesz obraz w Zdjęciach lub Plikach (wcześniej pojawiał się tylko komunikat, bez zapisu).
+- Widok wykonanego zdjęcia dopasowuje się do ekranu i proporcji kadru, więc pionowe zdjęcie nie jest już ściśnięte w wąskim poziomym pasku.
+
+## 0.1.1 (2026-07-16)
+
+- Nowa ikona aplikacji i ekran startowy (neonowa przysłona aparatu).
+- Naprawiona orientacja obrazu: obraz pionowo jest poprawny, a przednia kamera daje lustrzane odbicie jak przy selfie.
+
+## 0.1.0 (2026-07-11)
+
+- Pierwsze wydanie: aplikacja na Androida, cała obróbka działa lokalnie na WebGL.
+- Podgląd kamery na żywo (z przełącznikiem przód/tył) lub wgranie pliku; przy odmowie dostępu do kamery wgrywanie nadal działa.
+- 9 kanałów filtrów i ręczny mikser warstw: RGB split, scanlines, noise, pixelate, posterize, bloom, vignette, barrel/CRT, glitch, dither, duotone, hue shift.
+- CHAOS, RESET FX oraz eksport PNG z tym samym shaderem co w podglądzie.
