@@ -11,6 +11,7 @@ import { Viewfinder, type ViewfinderHandle } from "@/components/Viewfinder";
 import { useUpdateBusy } from "@/lib/app-update";
 import { downloadCanvas, timestamp } from "@/lib/download";
 import { getFilter } from "@/lib/filters";
+import { translate, useLanguage, useTitle } from "@/lib/i18n";
 import { useSession } from "@/store/session";
 
 export const Route = createFileRoute("/edit")({
@@ -27,6 +28,8 @@ export const Route = createFileRoute("/edit")({
 });
 
 function EditScreen() {
+  const { t, polish } = useLanguage();
+  useTitle("titleEdit");
   const navigate = useNavigate();
   const captured = useSession((s) => s.captured);
   const params = useSession((s) => s.params);
@@ -58,9 +61,9 @@ function EditScreen() {
     setExporting(true);
     try {
       await downloadCanvas(canvas, `glitchlab-${preset.id}-${timestamp()}.png`);
-      toast.success("PNG saved.");
+      toast.success(translate("saved"));
     } catch {
-      toast.error("Export failed.");
+      toast.error(translate("exportFailed"));
     } finally {
       setExporting(false);
     }
@@ -74,7 +77,7 @@ function EditScreen() {
   return (
     <div className="grain-bg scanline-overlay relative min-h-dvh">
       <Toaster theme="dark" position="top-center" />
-      <AppUpdateDialog quiet />
+      <AppUpdateDialog polish={polish} quiet />
 
       <header className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
@@ -82,7 +85,7 @@ function EditScreen() {
           className="inline-flex items-center gap-2 border border-border/70 bg-card/60 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.25em] hover:border-primary hover:text-glow-magenta"
         >
           <ArrowLeft className="h-4 w-4" />
-          NEW SHOT
+          {t("newShot")}
         </Link>
         <div className="hidden sm:block">
           <span className="font-display text-xl font-extrabold uppercase tracking-tight text-glow-magenta">
@@ -92,14 +95,14 @@ function EditScreen() {
             /edit
           </span>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={resetParams}
             className="inline-flex items-center gap-2 border border-border/70 bg-card/60 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.25em] hover:border-primary hover:text-glow-magenta"
           >
             <RotateCcw className="h-4 w-4" />
-            RESET
+            {t("reset")}
           </button>
           <button
             type="button"
@@ -107,7 +110,7 @@ function EditScreen() {
             className="inline-flex items-center gap-2 border border-border/70 bg-card/60 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.25em] hover:border-primary hover:text-glow-magenta"
           >
             <Dice5 className="h-4 w-4" />
-            CHAOS
+            {t("chaos")}
           </button>
           <button
             type="button"
@@ -122,7 +125,7 @@ function EditScreen() {
             }}
           >
             <Download className="h-4 w-4" />
-            {exporting ? "SAVING…" : "EXPORT PNG"}
+            {exporting ? t("saving") : t("exportPng")}
           </button>
         </div>
       </header>
@@ -137,21 +140,21 @@ function EditScreen() {
           }}
         >
           <Viewfinder source={captured} params={params} onReady={(h) => (handleRef.current = h)} />
-          <HudFrame channel={preset.channel} filterName={preset.name} status="EDIT" />
+          <HudFrame channel={preset.channel} filterName={preset.name} status={t("statusEdit")} />
         </section>
 
         <aside className="flex flex-col gap-3">
           <div>
             <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-              <span>▸ CHANNEL</span>
+              <span>▸ {t("channel")}</span>
               <span className="text-glow-cyan">{preset.channel}</span>
             </div>
             <FilterCarousel activeId={filterId} onSelect={setFilterId} />
           </div>
           <div>
             <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-              <span>▸ MIXER</span>
-              <span>13 LAYERS</span>
+              <span>▸ {t("mixer")}</span>
+              <span>{t("layers")}</span>
             </div>
             <LayerMixer params={params} onChange={setParam} />
           </div>

@@ -1,8 +1,18 @@
+import type { TextKey } from "@/lib/i18n";
+
 export type CameraHandle = {
   video: HTMLVideoElement;
   stop: () => void;
   facing: "user" | "environment";
 };
+
+/** Why the camera did not start, as a text for the user. The browser's own messages are only in English. */
+export function cameraProblem(error: unknown): TextKey {
+  if (typeof navigator === "undefined" || !navigator.mediaDevices) return "cameraUnavailable";
+  const name = error instanceof Error ? error.name : "";
+  if (name === "NotAllowedError") return "cameraDenied";
+  return name === "NotFoundError" ? "cameraMissing" : "cameraFailed";
+}
 
 export async function startCamera(
   facing: "user" | "environment" = "environment",

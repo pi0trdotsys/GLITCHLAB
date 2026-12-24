@@ -34,10 +34,13 @@ export const DEFAULT_PARAMS: FilterParams = {
   hueShift: 0,
 };
 
+export type FilterId =
+  "clean" | "vhs84" | "glitchcore" | "neoncity" | "pixel8" | "dither" | "holo" | "crt" | "rgbshift";
+
 export type FilterPreset = {
-  id: string;
+  /** Its description is `tag_<id>` in i18n.ts. */
+  id: FilterId;
   name: string;
-  tag: string;
   channel: string;
   accent: "magenta" | "cyan" | "green" | "amber";
   params: FilterParams;
@@ -49,7 +52,6 @@ export const FILTERS: FilterPreset[] = [
   {
     id: "clean",
     name: "CLEAN.RAW",
-    tag: "no filter",
     channel: "CH-00",
     accent: "cyan",
     params: p({}),
@@ -57,7 +59,6 @@ export const FILTERS: FilterPreset[] = [
   {
     id: "vhs84",
     name: "VHS-84",
-    tag: "tape decay",
     channel: "CH-01",
     accent: "magenta",
     params: p({
@@ -72,7 +73,6 @@ export const FILTERS: FilterPreset[] = [
   {
     id: "glitchcore",
     name: "GLITCH.CORE",
-    tag: "signal loss",
     channel: "CH-02",
     accent: "magenta",
     params: p({
@@ -85,7 +85,6 @@ export const FILTERS: FilterPreset[] = [
   {
     id: "neoncity",
     name: "NEON.CITY",
-    tag: "midnight glow",
     channel: "CH-03",
     accent: "magenta",
     params: p({
@@ -99,7 +98,6 @@ export const FILTERS: FilterPreset[] = [
   {
     id: "pixel8",
     name: "8BIT.DREAM",
-    tag: "16 colors",
     channel: "CH-04",
     accent: "green",
     params: p({
@@ -111,7 +109,6 @@ export const FILTERS: FilterPreset[] = [
   {
     id: "dither",
     name: "DITHER.MONO",
-    tag: "bayer 4x4",
     channel: "CH-05",
     accent: "cyan",
     params: p({
@@ -123,7 +120,6 @@ export const FILTERS: FilterPreset[] = [
   {
     id: "holo",
     name: "HOLO.SHIFT",
-    tag: "rainbow leak",
     channel: "CH-06",
     accent: "cyan",
     params: p({
@@ -136,7 +132,6 @@ export const FILTERS: FilterPreset[] = [
   {
     id: "crt",
     name: "CRT.DECAY",
-    tag: "phosphor burn",
     channel: "CH-07",
     accent: "amber",
     params: p({
@@ -150,7 +145,6 @@ export const FILTERS: FilterPreset[] = [
   {
     id: "rgbshift",
     name: "RGB.SHIFT",
-    tag: "misaligned",
     channel: "CH-08",
     accent: "magenta",
     params: p({
@@ -159,24 +153,21 @@ export const FILTERS: FilterPreset[] = [
   },
 ];
 
-export const PARAM_META: {
-  key: keyof FilterParams;
-  label: string;
-  help: string;
-}[] = [
-  { key: "intensity", label: "INTENSITY", help: "global effect mix" },
-  { key: "rgbSplit", label: "RGB SPLIT", help: "chromatic aberration" },
-  { key: "scanlines", label: "SCANLINES", help: "CRT bars" },
-  { key: "noise", label: "TAPE NOISE", help: "analog grain" },
-  { key: "pixelate", label: "PIXELATE", help: "block size" },
-  { key: "posterize", label: "POSTERIZE", help: "color steps" },
-  { key: "bloom", label: "BLOOM", help: "highlight glow" },
-  { key: "vignette", label: "VIGNETTE", help: "edge darkening" },
-  { key: "barrel", label: "BARREL", help: "CRT curvature" },
-  { key: "glitch", label: "GLITCH", help: "block displacement" },
-  { key: "dither", label: "DITHER", help: "bayer pattern" },
-  { key: "duotone", label: "DUOTONE", help: "neon color remap" },
-  { key: "hueShift", label: "HUE SHIFT", help: "spectrum rotate" },
+/** The sliders of the mixer, in order. Their names are `param_<key>` and `help_<key>` in i18n.ts. */
+export const PARAMS: (keyof FilterParams)[] = [
+  "intensity",
+  "rgbSplit",
+  "scanlines",
+  "noise",
+  "pixelate",
+  "posterize",
+  "bloom",
+  "vignette",
+  "barrel",
+  "glitch",
+  "dither",
+  "duotone",
+  "hueShift",
 ];
 
 export const getFilter = (id: string): FilterPreset =>

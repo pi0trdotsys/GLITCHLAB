@@ -12,6 +12,7 @@
     "apk": "bun run cap:sync && cd android && ./gradlew assembleDebug",
     "preview": "vite preview",
     "lint": "eslint .",
+    "test": "bun test src",
     "format": "prettier --write ."
   },
   "dependencies": {

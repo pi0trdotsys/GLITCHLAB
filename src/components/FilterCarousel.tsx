@@ -1,4 +1,5 @@
 import { FILTERS, type FilterPreset } from "@/lib/filters";
+import { useLanguage } from "@/lib/i18n";
 
 const accentVar: Record<FilterPreset["accent"], string> = {
   magenta: "var(--neon-magenta)",
@@ -14,6 +15,7 @@ export function FilterCarousel({
   activeId: string;
   onSelect: (id: string) => void;
 }) {
+  const { t } = useLanguage();
   return (
     <div className="relative">
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-background to-transparent" />
@@ -51,7 +53,7 @@ export function FilterCarousel({
                 {f.name}
               </span>
               <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
-                {f.tag}
+                {t(`tag_${f.id}`)}
               </span>
               {active && (
                 <span

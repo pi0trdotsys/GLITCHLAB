@@ -23,10 +23,10 @@ GLITCHLAB to cyberpunkowe laboratorium zdjęć na Androida i do przeglądarki. S
 
 | GLITCH.CORE | NEON.CITY | Ekran edycji |
 | --- | --- | --- |
-| <img src="docs/screenshots/app-mobile.png" width="240" alt="Ekran główny z obrazem miasta rozerwanym przez kanał GLITCH.CORE"> | <img src="docs/screenshots/app-mobile-neon.png" width="240" alt="Ten sam obraz w kanale NEON.CITY"> | <img src="docs/screenshots/app-mobile-edit.png" width="240" alt="Ekran edycji na telefonie: obraz z efektem, kanały i suwaki miksera"> |
+| <img src="docs/screenshots/pl/app-mobile.png" width="240" alt="Ekran główny z obrazem miasta rozerwanym przez kanał GLITCH.CORE"> | <img src="docs/screenshots/pl/app-mobile-neon.png" width="240" alt="Ten sam obraz w kanale NEON.CITY"> | <img src="docs/screenshots/pl/app-mobile-edit.png" width="240" alt="Ekran edycji na telefonie: obraz z efektem, kanały i suwaki miksera"> |
 
 <p align="center">
-  <img src="docs/screenshots/app-desktop.png" width="760" alt="Ekran edycji w przeglądarce: po lewej obraz, po prawej suwaki miksera"><br>
+  <img src="docs/screenshots/pl/app-desktop.png" width="760" alt="Ekran edycji w przeglądarce: po lewej obraz, po prawej suwaki miksera"><br>
   <sub>Ekran edycji w przeglądarce: każdy kanał to punkt wyjścia dla miksera.</sub>
 </p>
 
@@ -52,6 +52,7 @@ GLITCHLAB to cyberpunkowe laboratorium zdjęć na Androida i do przeglądarki. S
 - **CHAOS**: jeden przycisk, który ustawia wszystko losowo, gdy nie wiesz, czego chcesz.
 - **Eksport PNG**: zapisany obraz przechodzi przez ten sam renderer co podgląd, więc dostajesz to, co widziałeś.
 - **Prywatność od początku**: zdjęcia nie opuszczają urządzenia, chyba że sam udostępnisz eksport.
+- **Po polsku i po angielsku**: aplikacja bierze język z telefonu, a w sekcji **Język** wybierzesz go sam.
 - **Aktualizacje z wnętrza aplikacji na Androidzie**: aplikacja znajduje nową wersję, wypisuje wszystkie zmiany i instaluje ją po Twoim potwierdzeniu.
 
 ## Jak zacząć
@@ -78,9 +79,9 @@ Do zbudowania APK potrzebne są JDK 21 i Android SDK 36.
 
 ## Jak używać
 
-1. Podaj obraz: `START CAMERA` to podgląd na żywo, a `UPLOAD PHOTO` wgrywa zdjęcie.
+1. Podaj obraz: `WŁĄCZ KAMERĘ` to podgląd na żywo, a `WGRAJ ZDJĘCIE` wgrywa zdjęcie.
 2. Wybierz kanał z paska na dole.
-3. Dotknij spustu, dostrój suwaki (albo wciśnij `CHAOS`) i zapisz przez `EXPORT PNG`. Na Androidzie otworzy się menu udostępniania, w którym wybierasz, dokąd trafi obraz.
+3. Dotknij spustu, dostrój suwaki (albo wciśnij `CHAOS`) i zapisz przez `ZAPISZ PNG`. Na Androidzie otworzy się menu udostępniania, w którym wybierasz, dokąd trafi obraz.
 
 ## Prywatność
 
@@ -108,7 +109,7 @@ Filtry i eksport działają bez połączenia.
 | `src/routes/edit.tsx` | ekran edycji: mikser i eksport |
 | `android/` | powłoka Androida, aktualizacje z wnętrza aplikacji |
 
-`bun run lint` sprawdza kod, a `bun run build` buduje wersję web. Projekt jest połączony z [Lovable](https://lovable.dev): nie przepisuj opublikowanej historii Gita (zobacz [AGENTS.md](AGENTS.md)).
+`bun run lint` sprawdza kod, `bun run test` pilnuje, żeby każdy tekst był w obu językach, a `bun run build` buduje wersję web. Projekt jest połączony z [Lovable](https://lovable.dev): nie przepisuj opublikowanej historii Gita (zobacz [AGENTS.md](AGENTS.md)).
 
 ## Status projektu
 

@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/lib/i18n";
 
 export function HudFrame({
   channel,
   filterName,
-  status = "REC",
+  status,
 }: {
   channel: string;
   filterName: string;
-  status?: string;
+  status: string;
 }) {
+  const { t } = useLanguage();
   const [tc, setTc] = useState(0);
   useEffect(() => {
     const id = window.setInterval(() => setTc((t) => t + 1), 1000);
@@ -52,7 +54,7 @@ export function HudFrame({
       <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] sm:text-xs">
         <div className="text-glow-cyan">{filterName}</div>
         <div className="flex items-center gap-1 text-muted-foreground">
-          <span>SIGNAL</span>
+          <span>{t("signal")}</span>
           <span className="ml-1 flex gap-[2px]">
             {[1, 2, 3, 4, 5].map((i) => (
               <span
