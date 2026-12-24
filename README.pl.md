@@ -64,7 +64,7 @@ GLITCHLAB to cyberpunkowe laboratorium zdjęć na Androida i do przeglądarki. S
 
 ### Aktualizacja
 
-Plik pobierasz raz. Od wersji 1.1.0 aplikacja sama bierze nowe wersje z [wydań](https://github.com/pi0trdotsys/GLITCHLAB/releases) tego repozytorium. Sprawdza je po otwarciu, najwyżej co 6 godzin. Przed instalacją upewnia się, że plik jest dokładnie tym, który tu opublikowano, jest nowszy i ma podpis tym samym kluczem. Możesz też sprawdzić ręcznie i przeczytać historię zmian w sekcji **Aktualizacje** na dole ekranu głównego.
+Plik pobierasz raz. Od wersji 1.1.0 aplikacja sama bierze nowe wersje z [wydań](https://github.com/pi0trdotsys/GLITCHLAB/releases) tego repozytorium. Sprawdza je po otwarciu, najwyżej co 6 godzin. Raz na dobę sprawdza też w tle, także gdy nikt jej nie otwiera, i wysyła jedno powiadomienie na wersję: z listą zmian i przyciskiem **Zaktualizuj**. Powiadomienia wyłączysz przełącznikiem w sekcji **Aktualizacje**. Przed instalacją upewnia się, że plik jest dokładnie tym, który tu opublikowano, jest nowszy i ma podpis tym samym kluczem. Możesz też sprawdzić ręcznie i przeczytać historię zmian w sekcji **Aktualizacje** na dole ekranu głównego.
 
 ### Budowanie ze źródeł
 

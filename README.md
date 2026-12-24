@@ -64,7 +64,7 @@ GLITCHLAB is a cyberpunk photo lab for Android and the browser. Point the camera
 
 ### Update
 
-You download the file once. From version 1.1.0 on, the app takes new versions from this repository's [releases](https://github.com/pi0trdotsys/GLITCHLAB/releases) itself. It looks for them when you open it, at most every 6 hours. Before installing, it checks that the file is exactly the one published here, is newer and is signed with the same key. You can also check by hand and read the history of changes under **Updates** at the bottom of the main screen.
+You download the file once. From version 1.1.0 on, the app takes new versions from this repository's [releases](https://github.com/pi0trdotsys/GLITCHLAB/releases) itself. It looks for them when you open it, at most every 6 hours. About once a day it also checks in the background, even if you never open it, and sends one notification per version, with the list of changes and an **Update** button. A switch in the **Updates** section turns the notifications off. Before installing, it checks that the file is exactly the one published here, is newer and is signed with the same key. You can also check by hand and read the history of changes under **Updates** at the bottom of the main screen.
 
 ### Build from source
 

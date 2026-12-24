@@ -3,10 +3,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast, Toaster } from "sonner";
 import { ArrowLeft, Dice5, Download, RotateCcw } from "lucide-react";
 
+import { AppUpdateDialog } from "@/components/app-update";
 import { FilterCarousel } from "@/components/FilterCarousel";
 import { HudFrame } from "@/components/HudFrame";
 import { LayerMixer } from "@/components/LayerMixer";
 import { Viewfinder, type ViewfinderHandle } from "@/components/Viewfinder";
+import { useUpdateBusy } from "@/lib/app-update";
 import { downloadCanvas, timestamp } from "@/lib/download";
 import { getFilter } from "@/lib/filters";
 import { useSession } from "@/store/session";
@@ -64,11 +66,15 @@ function EditScreen() {
     }
   }, [preset.id, exporting]);
 
+  // The photo lives only in memory, and an update closes the app.
+  useUpdateBusy(!!captured);
+
   if (!captured) return null;
 
   return (
     <div className="grain-bg scanline-overlay relative min-h-dvh">
       <Toaster theme="dark" position="top-center" />
+      <AppUpdateDialog quiet />
 
       <header className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
