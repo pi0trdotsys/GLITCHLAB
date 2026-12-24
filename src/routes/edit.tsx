@@ -76,7 +76,7 @@ function EditScreen() {
       <Toaster theme="dark" position="top-center" />
       <AppUpdateDialog quiet />
 
-      <header className="relative z-10 flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <header className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           to="/"
           className="inline-flex items-center gap-2 border border-border/70 bg-card/60 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.25em] hover:border-primary hover:text-glow-magenta"
@@ -127,7 +127,7 @@ function EditScreen() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-7xl gap-4 px-3 pb-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <main className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-4 px-3 pb-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <section
           ref={canvasWrapRef}
           className="crt-glow relative mx-auto w-full max-w-full self-start overflow-hidden border-2 border-border/60 bg-black"
