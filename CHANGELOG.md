@@ -11,6 +11,15 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 - Zegar i ikony na górnym pasku są białe także wtedy, gdy telefon jest w jasnym trybie. Wcześniej były czarne na ciemnym tle.
 - Aplikacja raz na dobę sama sprawdza w tle, czy jest nowa wersja, i wysyła powiadomienie z listą zmian i przyciskiem „Zaktualizuj”. Przełącznik jest w sekcji „Aktualizacje”.
 
+### English
+
+- The app speaks Polish and English: Polish on a phone set to Polish, English on any other. You can choose for yourself in the new “Language” section at the bottom of the home screen.
+- New start screen: the shutter closes and a glitched picture jumps into place. The NullPointer Studio logo is at the bottom (Android 12 and newer).
+- The edit screen fits on a phone: the photo no longer runs off the right edge, and the whole EXPORT PNG button is visible.
+- The studio mark is at the bottom of the home screen.
+- The clock and the icons in the top bar stay white when the phone is in light mode. They used to be black on a dark background.
+- Once a day the app checks in the background for a new version and sends a notification with the list of changes and an “Update” button. The switch is in the “Updates” section.
+
 ## 1.1.0 (2026-12-24)
 
 - Aktualizacje z wnętrza aplikacji: GLITCHLAB znajduje nową wersję, wypisuje wszystkie zmiany i instaluje ją po Twoim potwierdzeniu.
