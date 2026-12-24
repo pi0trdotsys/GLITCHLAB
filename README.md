@@ -21,9 +21,9 @@ GLITCHLAB is a cyberpunk photo lab for Android and the browser. Point the camera
 
 ## Screenshots
 
-| GLITCH.CORE | NEON.CITY | DITHER.MONO |
+| GLITCH.CORE | NEON.CITY | Edit screen |
 | --- | --- | --- |
-| <img src="docs/screenshots/en/app-mobile.png" width="240" alt="Main screen with a city picture torn apart by the GLITCH.CORE channel"> | <img src="docs/screenshots/en/app-mobile-neon.png" width="240" alt="The same picture in the NEON.CITY channel"> | <img src="docs/screenshots/en/app-mobile-dither.png" width="240" alt="The same picture in the DITHER.MONO channel"> |
+| <img src="docs/screenshots/en/app-mobile.png" width="240" alt="Main screen with a city picture torn apart by the GLITCH.CORE channel"> | <img src="docs/screenshots/en/app-mobile-neon.png" width="240" alt="The same picture in the NEON.CITY channel"> | <img src="docs/screenshots/en/app-mobile-edit.png" width="240" alt="Edit screen on a phone: the picture with an effect, the channels and the mixer sliders"> |
 
 <p align="center">
   <img src="docs/screenshots/en/app-desktop.png" width="760" alt="Edit screen in a browser: the picture on the left, the mixer sliders on the right"><br>

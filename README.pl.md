@@ -21,9 +21,9 @@ GLITCHLAB to cyberpunkowe laboratorium zdjęć na Androida i do przeglądarki. S
 
 ## Zrzuty ekranu
 
-| GLITCH.CORE | NEON.CITY | DITHER.MONO |
+| GLITCH.CORE | NEON.CITY | Ekran edycji |
 | --- | --- | --- |
-| <img src="docs/screenshots/pl/app-mobile.png" width="240" alt="Ekran główny z obrazem miasta rozerwanym przez kanał GLITCH.CORE"> | <img src="docs/screenshots/pl/app-mobile-neon.png" width="240" alt="Ten sam obraz w kanale NEON.CITY"> | <img src="docs/screenshots/pl/app-mobile-dither.png" width="240" alt="Ten sam obraz w kanale DITHER.MONO"> |
+| <img src="docs/screenshots/pl/app-mobile.png" width="240" alt="Ekran główny z obrazem miasta rozerwanym przez kanał GLITCH.CORE"> | <img src="docs/screenshots/pl/app-mobile-neon.png" width="240" alt="Ten sam obraz w kanale NEON.CITY"> | <img src="docs/screenshots/pl/app-mobile-edit.png" width="240" alt="Ekran edycji na telefonie: obraz z efektem, kanały i suwaki miksera"> |
 
 <p align="center">
   <img src="docs/screenshots/pl/app-desktop.png" width="760" alt="Ekran edycji w przeglądarce: po lewej obraz, po prawej suwaki miksera"><br>
