@@ -6,6 +6,7 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 
 - Nowy ekran startowy: przysłona się zamyka, a obraz z zakłóceniami wskakuje na miejsce. Na dole jest logo NullPointer Studio (Android 12 i nowsze).
 - Znak studia na dole ekranu głównego.
+- Zegar i ikony na górnym pasku są białe także wtedy, gdy telefon jest w jasnym trybie. Wcześniej były czarne na ciemnym tle.
 
 ## 1.1.0 (2026-12-24)
 
