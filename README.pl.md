@@ -1,73 +1,119 @@
 <div align="center">
 
+<img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="">
+
 # GLITCHLAB
 
-**Client-side, zero-backend cyberpunk photo lab · Cyberpunkowe laboratorium zdjęć w przeglądarce, bez backendu**
+**Zamień każde zdjęcie w rozstrojony, neonowy artefakt: filtry VHS, glitch, neon i 8-bit na żywo z kamery.**
 
 [🇬🇧 English](README.md) · 🇵🇱 Polski
 
-[![License](https://img.shields.io/github/license/pi0trdotsys/GLITCHLAB)](LICENSE)
 [![CI](https://github.com/pi0trdotsys/GLITCHLAB/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/GLITCHLAB/actions/workflows/ci.yml)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+[![Wydanie](https://img.shields.io/github/v/release/pi0trdotsys/GLITCHLAB)](https://github.com/pi0trdotsys/GLITCHLAB/releases/latest)
+![Android 7+](https://img.shields.io/badge/Android-7%2B-3DDC84?logo=android&logoColor=white)
+[![Licencja](https://img.shields.io/github/license/pi0trdotsys/GLITCHLAB)](LICENSE)
 
-Zamień każde zdjęcie w rozstrojony, neonowy artefakt. Filtry VHS, glitch, neon i 8-bit
-na żywo z kamery. Bez konta i bez wysyłania - każde zdjęcie jest przetwarzane na telefonie.
-
-![GLITCHLAB](docs/screenshots/app-mobile.png)
+[**Pobierz**](https://github.com/pi0trdotsys/GLITCHLAB/releases/latest) · [Lista zmian](CHANGELOG.md) · [Zgłoś problem](https://github.com/pi0trdotsys/GLITCHLAB/issues)
 
 </div>
 
+GLITCHLAB to cyberpunkowe laboratorium zdjęć na Androida i do przeglądarki. Skieruj kamerę albo wybierz zdjęcie, ustaw kanał, pociągnij za spust, a potem wyginaj obraz dalej w mikserze. Wszystko dzieje się na Twoim urządzeniu: bez konta, bez serwera i bez wysyłania.
+
+## Zrzuty ekranu
+
+| GLITCH.CORE | NEON.CITY | DITHER.MONO |
+| --- | --- | --- |
+| <img src="docs/screenshots/app-mobile.png" width="240" alt="Ekran główny z obrazem miasta rozerwanym przez kanał GLITCH.CORE"> | <img src="docs/screenshots/app-mobile-neon.png" width="240" alt="Ten sam obraz w kanale NEON.CITY"> | <img src="docs/screenshots/app-mobile-dither.png" width="240" alt="Ten sam obraz w kanale DITHER.MONO"> |
+
+<p align="center">
+  <img src="docs/screenshots/app-desktop.png" width="760" alt="Ekran edycji w przeglądarce: po lewej obraz, po prawej suwaki miksera"><br>
+  <sub>Ekran edycji w przeglądarce: każdy kanał to punkt wyjścia dla miksera.</sub>
+</p>
+
+<details>
+<summary><b>Wszystkie kanały na tym samym obrazie</b></summary>
+<br>
+
+| CLEAN.RAW | VHS-84 | GLITCH.CORE |
+| --- | --- | --- |
+| <img src="docs/screenshots/filter-00-clean.png" width="240" alt="CLEAN.RAW: oryginalny obraz"> | <img src="docs/screenshots/filter-01-vhs84.png" width="240" alt="VHS-84: szum taśmy i linie ekranu"> | <img src="docs/screenshots/filter-02-glitchcore.png" width="240" alt="GLITCH.CORE: przesunięte bloki i rozdzielone kolory"> |
+| **NEON.CITY** | **8BIT.DREAM** | **DITHER.MONO** |
+| <img src="docs/screenshots/filter-03-neoncity.png" width="240" alt="NEON.CITY: neonowe kolory"> | <img src="docs/screenshots/filter-04-8bit.png" width="240" alt="8BIT.DREAM: duże piksele i 16 kolorów"> | <img src="docs/screenshots/filter-05-dither.png" width="240" alt="DITHER.MONO: wzór z kropek"> |
+| **HOLO.SHIFT** | **CRT.DECAY** | **RGB.SHIFT** |
+| <img src="docs/screenshots/filter-06-holo.png" width="240" alt="HOLO.SHIFT: tęczowe kolory"> | <img src="docs/screenshots/filter-07-crt.png" width="240" alt="CRT.DECAY: stary wypukły ekran"> | <img src="docs/screenshots/filter-08-rgbshift.png" width="240" alt="RGB.SHIFT: rozsunięte kanały czerwony, zielony i niebieski"> |
+
+</details>
+
 ## Funkcje
 
-- Podgląd na żywo z kamery albo wgranie zdjęcia z galerii
-- 9 kanałów filtrów: VHS-84, GLITCH.CORE, NEON.CITY, 8BIT.DREAM, DITHER.MONO, HOLO.SHIFT, CRT.DECAY, RGB.SHIFT - plus mikser 13 warstw, które nakładają się na siebie
-- Dostrajanie suwakami miksera (albo `CHAOS`) i zapis przez `EXPORT PNG`
-- Prywatność: zdjęcia są przetwarzane na telefonie przez WebGL i opuszczają go tylko wtedy, gdy udostępnisz eksport - brak serwera, konta i wysyłki
-- Aktualizacje z wnętrza aplikacji: aplikacja znajduje nową wersję, wypisuje wszystkie zmiany i instaluje ją po Twoim potwierdzeniu
-- Łączy się z internetem tylko w dwóch celach: po czcionki z Google Fonts i po nowe wersje aplikacji z wydań tego repozytorium na GitHubie. Filtry i eksport działają bez połączenia
-
-<table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/filter-01-vhs84.png" alt="VHS-84"><br><b>VHS-84</b></td>
-    <td align="center"><img src="docs/screenshots/filter-03-neoncity.png" alt="NEON.CITY"><br><b>NEON.CITY</b></td>
-    <td align="center"><img src="docs/screenshots/filter-08-rgbshift.png" alt="RGB.SHIFT"><br><b>RGB.SHIFT</b></td>
-  </tr>
-</table>
-
-## Technologie
-
-- TypeScript, React 19, TanStack Start / Router, Vite
-- Tailwind CSS v4, komponenty Radix UI
-- Renderer WebGL (`src/lib/renderer.ts`, filtry w `src/lib/filters.ts`)
-- Capacitor 8 (wrapper Androida, wtyczki Filesystem i Share)
+- **Podgląd na żywo**: filtry działają na obrazie z kamery, zanim zrobisz zdjęcie. Możesz też wgrać zdjęcie z galerii.
+- **Dziewięć kanałów**: CLEAN.RAW, VHS-84, GLITCH.CORE, NEON.CITY, 8BIT.DREAM, DITHER.MONO, HOLO.SHIFT, CRT.DECAY i RGB.SHIFT.
+- **Mikser z 13 suwakami**: warstwy nakładają się na siebie, od linii ekranu i szumu taśmy po krzywiznę CRT i zmianę barw.
+- **CHAOS**: jeden przycisk, który ustawia wszystko losowo, gdy nie wiesz, czego chcesz.
+- **Eksport PNG**: zapisany obraz przechodzi przez ten sam renderer co podgląd, więc dostajesz to, co widziałeś.
+- **Prywatność od początku**: zdjęcia nie opuszczają urządzenia, chyba że sam udostępnisz eksport.
+- **Aktualizacje z wnętrza aplikacji na Androidzie**: aplikacja znajduje nową wersję, wypisuje wszystkie zmiany i instaluje ją po Twoim potwierdzeniu.
 
 ## Jak zacząć
 
-### Instalacja (Android)
+### Instalacja
 
-1. Pobierz plik APK z [najnowszego wydania](https://github.com/pi0trdotsys/GLITCHLAB/releases/latest). Robisz to raz: od wersji 1.1.0 nowe wersje instalujesz z wnętrza aplikacji.
-2. Otwórz plik na telefonie i zezwól na instalację z nieznanego źródła.
-3. Uruchom GLITCHLAB i zezwól na dostęp do kamery (lub od razu wgraj zdjęcie z galerii).
+1. Na telefonie z Androidem 7.0 lub nowszym pobierz plik `.apk` z [najnowszego wydania](https://github.com/pi0trdotsys/GLITCHLAB/releases/latest).
+2. Otwórz go i zezwól na instalację z tego źródła, gdy Android o to zapyta.
+3. Uruchom GLITCHLAB i zezwól na dostęp do kamery albo od razu wgraj zdjęcie z galerii.
 
-### Jak używać
+### Aktualizacja
 
-1. Podaj obraz - `START CAMERA` (podgląd na żywo) lub `UPLOAD PHOTO`.
-2. Wybierz filtr z paska kanałów na dole.
-3. Dotknij spustu, dostrój suwakami miksera (albo `CHAOS`) i zapisz przez `EXPORT PNG`.
+Plik pobierasz raz. Od wersji 1.1.0 aplikacja sama bierze nowe wersje z [wydań](https://github.com/pi0trdotsys/GLITCHLAB/releases) tego repozytorium. Sprawdza je po otwarciu, najwyżej co 6 godzin. Przed instalacją upewnia się, że plik jest dokładnie tym, który tu opublikowano, jest nowszy i ma podpis tym samym kluczem. Możesz też sprawdzić ręcznie i przeczytać historię zmian w sekcji **Aktualizacje** na dole ekranu głównego.
 
-### Uruchomienie ze źródeł
+### Budowanie ze źródeł
 
 ```bash
 bun install
-bun run dev
+bun run dev     # w przeglądarce
+bun run apk     # debugowy APK, w android/app/build/outputs/apk/debug/
 ```
 
-Zbudowanie debugowego APK (wymaga toolchaina Androida): `bun run apk`.
+Do zbudowania APK potrzebne są JDK 21 i Android SDK 36.
+
+## Jak używać
+
+1. Podaj obraz: `START CAMERA` to podgląd na żywo, a `UPLOAD PHOTO` wgrywa zdjęcie.
+2. Wybierz kanał z paska na dole.
+3. Dotknij spustu, dostrój suwaki (albo wciśnij `CHAOS`) i zapisz przez `EXPORT PNG`. Na Androidzie otworzy się menu udostępniania, w którym wybierasz, dokąd trafi obraz.
+
+## Prywatność
+
+Zdjęcia są przetwarzane na urządzeniu przez WebGL. Aplikacja łączy się z internetem tylko z:
+
+- **Google Fonts**, po kroje pisma,
+- **GitHubem**, na Androidzie, po publiczną listę wydań i nową wersję.
+
+Filtry i eksport działają bez połączenia.
+
+## Technologie
+
+- TypeScript, React 19, TanStack Start i Router, Vite
+- Tailwind CSS 4, Radix UI
+- WebGL dla wszystkich filtrów
+- Capacitor 8 z natywną częścią Androida w Javie; wtyczki Filesystem i Share
+
+## Dla deweloperów
+
+| Gdzie | Co |
+| --- | --- |
+| `src/lib/renderer.ts` | renderer WebGL, wspólny dla podglądu i eksportu |
+| `src/lib/filters.ts` | kanały i suwaki miksera |
+| `src/routes/index.tsx` | ekran główny: kamera, kanały, spust |
+| `src/routes/edit.tsx` | ekran edycji: mikser i eksport |
+| `android/` | powłoka Androida, aktualizacje z wnętrza aplikacji |
+
+`bun run lint` sprawdza kod, a `bun run build` buduje wersję web. Projekt jest połączony z [Lovable](https://lovable.dev): nie przepisuj opublikowanej historii Gita (zobacz [AGENTS.md](AGENTS.md)).
 
 ## Status projektu
 
-Aktywny (Active)
+Aktywny.
 
 ## Licencja
 
-MIT - zobacz [LICENSE](LICENSE).
+MIT, zobacz [LICENSE](LICENSE).
