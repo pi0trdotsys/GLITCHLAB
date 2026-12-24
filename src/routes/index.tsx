@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast, Toaster } from "sonner";
 import { Camera, Upload, RefreshCw, SwitchCamera, Zap } from "lucide-react";
 
+import { AppUpdateCard, AppUpdateDialog } from "@/components/app-update";
 import { FilterCarousel } from "@/components/FilterCarousel";
 import { HudFrame } from "@/components/HudFrame";
 import { ShutterButton } from "@/components/ShutterButton";
@@ -108,7 +109,7 @@ function CaptureScreen() {
             GLITCHLAB
           </span>
           <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-            v1.0 · deck
+            photo deck
           </span>
         </div>
         <div className="hidden font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground sm:block">
@@ -201,6 +202,10 @@ function CaptureScreen() {
           </div>
           <FilterCarousel activeId={filterId} onSelect={setFilterId} />
         </section>
+
+        {/* Only on this screen: on /edit the photo lives in memory and an update would lose it. */}
+        <AppUpdateCard />
+        <AppUpdateDialog />
       </main>
 
       {/* Footer note */}
