@@ -1,10 +1,13 @@
+import { useLanguage } from "@/lib/i18n";
+
 export function ShutterButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
+  const { t } = useLanguage();
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      aria-label="Capture frame"
+      aria-label={t("captureFrame")}
       className="group relative h-20 w-20 rounded-full border-2 border-foreground/60 transition disabled:opacity-40 sm:h-24 sm:w-24"
     >
       <span
@@ -16,7 +19,7 @@ export function ShutterButton({ onClick, disabled }: { onClick: () => void; disa
         }}
       />
       <span className="pointer-events-none absolute -bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-        CAPTURE
+        {t("capture")}
       </span>
     </button>
   );

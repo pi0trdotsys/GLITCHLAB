@@ -23,10 +23,10 @@ GLITCHLAB is a cyberpunk photo lab for Android and the browser. Point the camera
 
 | GLITCH.CORE | NEON.CITY | DITHER.MONO |
 | --- | --- | --- |
-| <img src="docs/screenshots/app-mobile.png" width="240" alt="Main screen with a city picture torn apart by the GLITCH.CORE channel"> | <img src="docs/screenshots/app-mobile-neon.png" width="240" alt="The same picture in the NEON.CITY channel"> | <img src="docs/screenshots/app-mobile-dither.png" width="240" alt="The same picture in the DITHER.MONO channel"> |
+| <img src="docs/screenshots/en/app-mobile.png" width="240" alt="Main screen with a city picture torn apart by the GLITCH.CORE channel"> | <img src="docs/screenshots/en/app-mobile-neon.png" width="240" alt="The same picture in the NEON.CITY channel"> | <img src="docs/screenshots/en/app-mobile-dither.png" width="240" alt="The same picture in the DITHER.MONO channel"> |
 
 <p align="center">
-  <img src="docs/screenshots/app-desktop.png" width="760" alt="Edit screen in a browser: the picture on the left, the mixer sliders on the right"><br>
+  <img src="docs/screenshots/en/app-desktop.png" width="760" alt="Edit screen in a browser: the picture on the left, the mixer sliders on the right"><br>
   <sub>The edit screen in a browser: every channel is a starting point for the mixer.</sub>
 </p>
 
@@ -52,6 +52,7 @@ GLITCHLAB is a cyberpunk photo lab for Android and the browser. Point the camera
 - **CHAOS**: one button that sets everything at random, for when you have no idea what you want.
 - **PNG export**: the saved picture goes through the same renderer as the preview, so you get what you saw.
 - **Private by design**: photos never leave the device unless you share an export yourself.
+- **Polish and English**: the app follows the language of your phone, and you can choose one yourself under **Language**.
 - **Updates from inside the Android app**: it finds a new version, lists everything that changed and installs it once you confirm.
 
 ## Getting started
@@ -108,7 +109,7 @@ Filters and export work without a connection.
 | `src/routes/edit.tsx` | edit screen: mixer and export |
 | `android/` | Android shell, updates from inside the app |
 
-`bun run lint` checks the code, `bun run build` builds the web version. The project is connected to [Lovable](https://lovable.dev): do not rewrite its published Git history (see [AGENTS.md](AGENTS.md)).
+`bun run lint` checks the code, `bun run test` checks that both languages have every text, `bun run build` builds the web version. The project is connected to [Lovable](https://lovable.dev): do not rewrite its published Git history (see [AGENTS.md](AGENTS.md)).
 
 ## Project status
 

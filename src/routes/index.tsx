@@ -7,10 +7,12 @@ import { AppUpdateCard, AppUpdateDialog } from "@/components/app-update";
 import { StudioBadge } from "@/components/StudioBadge";
 import { FilterCarousel } from "@/components/FilterCarousel";
 import { HudFrame } from "@/components/HudFrame";
+import { LanguageCard } from "@/components/LanguageCard";
 import { ShutterButton } from "@/components/ShutterButton";
 import { Viewfinder, type ViewfinderHandle } from "@/components/Viewfinder";
-import { loadImageFromFile, startCamera, type CameraHandle } from "@/lib/camera";
+import { cameraProblem, loadImageFromFile, startCamera, type CameraHandle } from "@/lib/camera";
 import { getFilter } from "@/lib/filters";
+import { translate, useLanguage, useTitle, type TextKey } from "@/lib/i18n";
 import { useSession } from "@/store/session";
 
 export const Route = createFileRoute("/")({
@@ -20,6 +22,8 @@ export const Route = createFileRoute("/")({
 type Mode = "camera" | "upload" | "idle";
 
 function CaptureScreen() {
+  const { t, polish } = useLanguage();
+  useTitle("title");
   const navigate = useNavigate();
   const filterId = useSession((s) => s.filterId);
   const params = useSession((s) => s.params);
@@ -32,7 +36,7 @@ function CaptureScreen() {
   const [cam, setCam] = useState<CameraHandle | null>(null);
   const [uploaded, setUploaded] = useState<HTMLImageElement | null>(null);
   const [facing, setFacing] = useState<"user" | "environment">("environment");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<TextKey | null>(null);
   const [flashing, setFlashing] = useState(false);
 
   const handleRef = useRef<ViewfinderHandle | null>(null);
@@ -50,9 +54,9 @@ function CaptureScreen() {
         setMode("camera");
         setFacing(which);
       } catch (e) {
-        const msg = e instanceof Error ? e.message : "Camera unavailable.";
-        setError(msg);
-        toast.error(msg);
+        const problem = cameraProblem(e);
+        setError(problem);
+        toast.error(translate(problem));
       }
     },
     [cam],
@@ -73,8 +77,8 @@ function CaptureScreen() {
         setCam(null);
         setUploaded(img);
         setMode("upload");
-      } catch (e) {
-        toast.error(e instanceof Error ? e.message : "Could not read image.");
+      } catch {
+        toast.error(translate("imageFailed"));
       }
     },
     [cam],
@@ -110,11 +114,11 @@ function CaptureScreen() {
             GLITCHLAB
           </span>
           <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-            photo deck
+            {t("deck")}
           </span>
         </div>
         <div className="hidden font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground sm:block">
-          //&nbsp;pick a channel · point · pull trigger
+          //&nbsp;{t("slogan")}
         </div>
       </header>
 
@@ -129,7 +133,7 @@ function CaptureScreen() {
                 mirror={mirror}
                 onReady={(h) => (handleRef.current = h)}
               />
-              <HudFrame channel={preset.channel} filterName={preset.name} />
+              <HudFrame channel={preset.channel} filterName={preset.name} status={t("statusRec")} />
               {flashing && (
                 <div
                   className="pointer-events-none absolute inset-0 z-40"
@@ -139,7 +143,7 @@ function CaptureScreen() {
             </>
           ) : (
             <NoSignalPanel
-              error={error}
+              error={error && t(error)}
               onStartCamera={() => requestCamera("environment")}
               onUpload={() => fileInputRef.current?.click()}
             />
@@ -151,7 +155,7 @@ function CaptureScreen() {
           <div className="flex items-center gap-2">
             <IconButton
               onClick={() => fileInputRef.current?.click()}
-              label="UPLOAD"
+              label={t("upload")}
               icon={<Upload className="h-4 w-4" />}
             />
             <input
@@ -164,32 +168,32 @@ function CaptureScreen() {
             {mode !== "camera" && (
               <IconButton
                 onClick={() => requestCamera("environment")}
-                label="CAMERA"
+                label={t("camera")}
                 icon={<Camera className="h-4 w-4" />}
               />
             )}
             {mode === "camera" && (
               <IconButton
                 onClick={() => requestCamera(facing === "user" ? "environment" : "user")}
-                label={facing === "user" ? "REAR" : "FRONT"}
+                label={facing === "user" ? t("rear") : t("front")}
                 icon={<SwitchCamera className="h-4 w-4" />}
               />
             )}
           </div>
 
-          <div className="flex items-center justify-center">
+          <div className="flex items-center justify-center pb-6">
             <ShutterButton onClick={capture} disabled={!source} />
           </div>
 
           <div className="flex items-center justify-end gap-2">
             <IconButton
               onClick={() => useSession.getState().resetParams()}
-              label="RESET FX"
+              label={t("resetFx")}
               icon={<RefreshCw className="h-4 w-4" />}
             />
             <IconButton
               onClick={() => useSession.getState().randomize()}
-              label="CHAOS"
+              label={t("chaos")}
               icon={<Zap className="h-4 w-4" />}
             />
           </div>
@@ -198,22 +202,23 @@ function CaptureScreen() {
         {/* Filter channels */}
         <section>
           <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-            <span>▸ CHANNELS</span>
-            <span>SWIPE ↔ TO TUNE</span>
+            <span>▸ {t("channels")}</span>
+            <span>{t("swipe")}</span>
           </div>
           <FilterCarousel activeId={filterId} onSelect={setFilterId} />
         </section>
 
         {/* Only on this screen: on /edit the photo lives in memory and an update would lose it. */}
-        <AppUpdateCard />
-        <AppUpdateDialog />
+        <LanguageCard />
+        <AppUpdateCard polish={polish} />
+        <AppUpdateDialog polish={polish} />
         <StudioBadge className="font-mono tracking-widest text-muted-foreground" />
       </main>
 
       {/* Footer note */}
       <footer className="fixed inset-x-0 bottom-0 z-10 border-t border-border/50 bg-background/80 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground backdrop-blur sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-glow-cyan">▮ LOCAL RENDER · WEBGL · NO UPLOAD</span>
+          <span className="text-glow-cyan">▮ {t("local")}</span>
           <span>© {new Date().getFullYear()} · GLITCHLAB DECK</span>
         </div>
       </footer>
@@ -251,13 +256,14 @@ function NoSignalPanel({
   onStartCamera: () => void;
   onUpload: () => void;
 }) {
+  const { t } = useLanguage();
   return (
     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 p-6 text-center">
       <div className="font-display text-4xl font-extrabold uppercase tracking-widest text-glow-magenta sm:text-6xl">
-        NO SIGNAL
+        {t("noSignal")}
       </div>
       <p className="max-w-sm font-mono text-[10px] uppercase leading-relaxed tracking-[0.25em] text-muted-foreground">
-        Grant camera access to feed the deck, or drop in an existing image to start mutating.
+        {t("noSignalText")}
       </p>
       {error && (
         <p className="max-w-sm font-mono text-[10px] uppercase tracking-widest text-destructive">
@@ -272,7 +278,7 @@ function NoSignalPanel({
           style={{ borderColor: "var(--neon-magenta)", color: "var(--neon-magenta)" }}
         >
           <Camera className="h-4 w-4" />
-          START CAMERA
+          {t("startCamera")}
         </button>
         <button
           type="button"
@@ -281,7 +287,7 @@ function NoSignalPanel({
           style={{ borderColor: "var(--neon-cyan)", color: "var(--neon-cyan)" }}
         >
           <Upload className="h-4 w-4" />
-          UPLOAD PHOTO
+          {t("uploadPhoto")}
         </button>
       </div>
     </div>

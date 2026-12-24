@@ -1,4 +1,5 @@
-import { PARAM_META, type FilterParams } from "@/lib/filters";
+import { PARAMS, type FilterParams } from "@/lib/filters";
+import { useLanguage } from "@/lib/i18n";
 
 export function LayerMixer({
   params,
@@ -7,9 +8,11 @@ export function LayerMixer({
   params: FilterParams;
   onChange: <K extends keyof FilterParams>(k: K, v: FilterParams[K]) => void;
 }) {
+  const { t } = useLanguage();
   return (
     <div className="grid grid-cols-1 gap-3">
-      {PARAM_META.map(({ key, label, help }) => {
+      {PARAMS.map((key) => {
+        const label = t(`param_${key}`);
         const value = params[key];
         const pct = Math.round(value * 100);
         return (
@@ -17,7 +20,7 @@ export function LayerMixer({
             <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em]">
               <span className="text-glow-cyan">{label}</span>
               <span className="text-muted-foreground">
-                {help} · <span className="text-foreground">{pct}%</span>
+                {t(`help_${key}`)} · <span className="text-foreground">{pct}%</span>
               </span>
             </div>
             <input

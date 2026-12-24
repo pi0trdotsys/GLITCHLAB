@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(AppUpdatePlugin.class);
+        registerPlugin(AppLanguagePlugin.class);
         AppSplash.show(this);
         super.onCreate(savedInstanceState);
     }

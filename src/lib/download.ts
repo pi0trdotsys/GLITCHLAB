@@ -1,4 +1,5 @@
 import { Capacitor } from "@capacitor/core";
+import { translate } from "@/lib/i18n";
 
 function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob> {
   return new Promise((resolve, reject) => {
@@ -49,7 +50,7 @@ export async function downloadCanvas(canvas: HTMLCanvasElement, name: string): P
       await Share.share({
         title: name,
         url: uri,
-        dialogTitle: "Zapisz lub udostępnij PNG",
+        dialogTitle: translate("shareTitle"),
       });
     } catch {
       // User dismissed the share sheet — the file is still written; not an error.

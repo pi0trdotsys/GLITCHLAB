@@ -6,6 +6,7 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 
 - Nowy ekran startowy: przysłona się zamyka, a obraz z zakłóceniami wskakuje na miejsce. Na dole jest logo NullPointer Studio (Android 12 i nowsze).
 - Ekran edycji mieści się na telefonie: zdjęcie nie ucieka już za prawą krawędź, a przycisk EXPORT PNG widać w całości.
+- Aplikacja mówi po polsku i po angielsku: na telefonie z polskim językiem po polsku, na każdym innym po angielsku. W nowej sekcji „Język” na dole ekranu głównego możesz wybrać sam.
 - Znak studia na dole ekranu głównego.
 - Zegar i ikony na górnym pasku są białe także wtedy, gdy telefon jest w jasnym trybie. Wcześniej były czarne na ciemnym tle.
 - Aplikacja raz na dobę sama sprawdza w tle, czy jest nowa wersja, i wysyła powiadomienie z listą zmian i przyciskiem „Zaktualizuj”. Przełącznik jest w sekcji „Aktualizacje”.
