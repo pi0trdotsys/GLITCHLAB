@@ -19,6 +19,13 @@ test("Polish on a Polish phone, English on every other, and the choice wins", ()
   assert.equal(isPolish("pl", "en-US"), true);
 });
 
+/** Android sees a new language as a new text direction too. An app that handles only one of them starts its screen again, and the photo on it is lost. */
+test("a change of the language keeps the screen", () => {
+  const manifest = readFileSync("android/app/src/main/AndroidManifest.xml", "utf8");
+  const handled = manifest.match(/android:configChanges="([^"]+)"/)?.[1].split("|") ?? [];
+  assert.ok(handled.includes("locale") && handled.includes("layoutDirection"), handled.join(", "));
+});
+
 /** Words written straight into a component would be seen in one language only. */
 test("screens take their words from the dictionary", () => {
   const names = ["GLITCHLAB", "/edit", "NullPointer Studio", "Polski", "English"];

@@ -5,12 +5,14 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 ## Następna wersja
 
 - Opis zmian jest tylko w języku aplikacji. Wcześniej wersje opisane po polsku i po angielsku pokazywały oba opisy naraz, także w powiadomieniu.
+- Zmiana języka nie kasuje już wczytanego zdjęcia ani zdjęcia, które właśnie edytujesz. Wcześniej ekran otwierał się wtedy od nowa.
 
 ### English
 
 - The list of changes is only in the language of the app. Versions described in Polish and in English used to show both at once, also in the notification.
+- Changing the language no longer discards the photo you have uploaded or are editing. The screen used to start again.
 
-## 1.2.0
+## 1.2.0 (2026-12-24)
 
 - Nowy ekran startowy: przysłona się zamyka, a obraz z zakłóceniami wskakuje na miejsce. Na dole jest logo NullPointer Studio (Android 12 i nowsze).
 - Ekran edycji mieści się na telefonie: zdjęcie nie ucieka już za prawą krawędź, a przycisk EXPORT PNG widać w całości.
