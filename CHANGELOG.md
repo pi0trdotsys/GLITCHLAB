@@ -2,12 +2,14 @@
 
 Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 
-## 1.2.1
+## Następna wersja
 
+- Opis zmian jest tylko w języku aplikacji. Wcześniej wersje opisane po polsku i po angielsku pokazywały oba opisy naraz, także w powiadomieniu.
 - Zmiana języka nie kasuje już wczytanego zdjęcia ani zdjęcia, które właśnie edytujesz. Wcześniej ekran otwierał się wtedy od nowa.
 
 ### English
 
+- The list of changes is only in the language of the app. Versions described in Polish and in English used to show both at once, also in the notification.
 - Changing the language no longer discards the photo you have uploaded or are editing. The screen used to start again.
 
 ## 1.2.0 (2026-12-24)
